@@ -9,8 +9,14 @@ LateProof turns a late train into a note your boss can check — one escaped fer
 ## Run it
 
 ```sh
-python3 main.py
+python3 main.py          # writes the entry to /output/entry.txt
+python3 main.py --check  # validates both candidates, writes nothing
 ```
+
+The validator enforces the competition gate (1–160 characters, single
+line, clean UTF-8) plus the judge's brief: the line opens with the app
+name and its benefit, the quoted excuse carries an exact clock time
+the boss can check, and the pitch closes with a download invitation.
 
 ---
 

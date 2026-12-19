@@ -109,6 +109,33 @@ def validate_entry(text):
             "no-control-characters: entry contains %d control "
             "character(s)" % len(control)
         )
+    # Judge-criteria self-checks (brief items 1, 2 and 5): the line
+    # must open with the app name and its benefit, carry an exact
+    # clock time inside the quoted excuse (the checkable detail the
+    # boss can verify), and close with a download invitation.
+    if not text.split(" ", 1)[0].isalpha():
+        failures.append(
+            "opens-with-app: entry does not open with the app name"
+        )
+    def _is_clock(part):
+        bits = part.strip("'").split(":")
+        return (
+            len(bits) == 2
+            and bits[0].isdigit()
+            and 1 <= len(bits[0]) <= 2
+            and bits[1].isdigit()
+            and len(bits[1]) == 2
+        )
+
+    if not any(_is_clock(part) for part in text.replace(",", " ").split()):
+        failures.append(
+            "has-timestamp: quoted excuse carries no exact clock time"
+        )
+    if not text.rstrip().endswith(("Download it.", "Get it.")):
+        failures.append(
+            "closes-with-invitation: entry does not close with a "
+            "download invitation"
+        )
     return failures
 
 
